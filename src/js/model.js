@@ -1,5 +1,5 @@
-import { daysOfWeek } from './config.js';
-import { getMonday, getWeekDays } from './helpers.js';
+import { daysOfWeek } from "./config.js";
+import { getMonday, getWeekDays } from "./helpers.js";
 
 export const state = {
   appointments: [],
@@ -18,7 +18,7 @@ export const createAppointment = function (data) {
   state.appointments.push(appointment);
 
   state.appointments = saveData();
-
+  console.log(state.appointments);
   return state.appointments;
 };
 
@@ -29,12 +29,12 @@ const generateId = function () {
 export const saveData = function () {
   const sorted = sortAppointmentsByDate(state.appointments);
   const appointments = JSON.stringify(sorted);
-  localStorage.setItem('appointments', appointments);
+  localStorage.setItem("appointments", appointments);
   return sorted;
 };
 
 export const getData = function () {
-  const unparsedData = localStorage.getItem('appointments');
+  const unparsedData = localStorage.getItem("appointments");
   const data = JSON.parse(unparsedData);
   if (!data) return;
   state.appointments = [...data];
@@ -58,9 +58,9 @@ export const shiftWeek = function (direction) {
 };
 
 export const removeAppointment = function (id) {
-  const updatedArr = state.appointments.filter(el => el.id !== id);
+  const updatedArr = state.appointments.filter((el) => el.id !== id);
   state.appointments = updatedArr;
-  localStorage.removeItem('appointments');
+  localStorage.removeItem("appointments");
   if (state.appointments.length === 0) return;
   state.appointments = saveData();
 
