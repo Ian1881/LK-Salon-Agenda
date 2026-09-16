@@ -1,0 +1,16 @@
+export const getMonday = function () {
+  const currentAnchorDate = new Date();
+  const day = currentAnchorDate.getDay();
+  const diff = currentAnchorDate.getDate() - day + (day === 0 ? -6 : 1);
+  return new Date(currentAnchorDate.setDate(diff));
+};
+
+export const getWeekDays = function (anchorMonday) {
+  const days = [];
+  for (let i = 0; i < 7; i++) {
+    const nextDay = new Date(anchorMonday);
+    nextDay.setDate(anchorMonday.getDate() + i);
+    days.push(nextDay);
+  }
+  return days;
+};

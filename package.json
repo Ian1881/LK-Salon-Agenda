@@ -1,0 +1,20 @@
+{
+  "name": "kathy-calendar-app",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "start": "parcel index.html",
+    "build": "parcel build index.html"
+  },
+  "keywords": [],
+  "author": "Ian B",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "parcel": "^2.16.4"
+  },
+  "dependencies": {
+    "core.js": "^0.4.2",
+    "regenerator-runtime": "^0.14.1"
+  }
+}
