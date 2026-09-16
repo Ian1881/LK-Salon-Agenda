@@ -743,7 +743,10 @@ const removeAppointment = function(id) {
     controlWeekCalendar();
     controlAppointmentList();
     checkUI();
-    q;
+};
+const controlDoneAppointment = function(id, bool) {
+    _modelJs.markDoneAppointment(id, bool);
+    controlAppointmentList();
 };
 const checkUI = function() {
     const data = _modelJs.getData();
@@ -755,7 +758,7 @@ const checkUI = function() {
 const init = function() {
     (0, _formViewJsDefault.default).getFormData(controlAppointments);
     (0, _calendarViewJsDefault.default).addHandlerChangeWeek(controlCalendarChange);
-    window.addEventListener('load', function() {
+    window.addEventListener("load", function() {
         const data = _modelJs.getData();
         if (data) {
             (0, _appointmentViewsJsDefault.default).renderAppointments(data);
@@ -763,6 +766,7 @@ const init = function() {
         }
     });
     (0, _appointmentViewsJsDefault.default).handleRemoveAppointment(removeAppointment);
+    (0, _appointmentViewsJsDefault.default).handleDoneAppointment(controlDoneAppointment);
     checkUI();
 };
 init();
@@ -778,6 +782,7 @@ parcelHelpers.export(exports, "state", ()=>state);
 parcelHelpers.export(exports, "createAppointment", ()=>createAppointment);
 parcelHelpers.export(exports, "saveData", ()=>saveData);
 parcelHelpers.export(exports, "getData", ()=>getData);
+parcelHelpers.export(exports, "markDoneAppointment", ()=>markDoneAppointment);
 parcelHelpers.export(exports, "shiftWeek", ()=>shiftWeek);
 parcelHelpers.export(exports, "removeAppointment", ()=>removeAppointment);
 var _configJs = require("./config.js");
@@ -822,6 +827,12 @@ const getData = function() {
 const sortAppointmentsByDate = function(data) {
     const sortedData = data.toSorted((a, b)=>new Date(`${a.date}T${a.startTime}`) - new Date(`${b.date}T${b.startTime}`));
     return sortedData;
+};
+const markDoneAppointment = function(id, bool) {
+    const appointment = state.appointments.find((el)=>el.id === id);
+    appointment.done = bool;
+    saveData();
+    console.log(state.appointments);
 };
 const shiftWeek = function(direction) {
     const newMonday = new Date(state.anchorMonday);
@@ -1078,13 +1089,13 @@ class AppointmentViews extends (0, _viewJsDefault.default) {
             return `
       <li data-id="${data.id}" class="py-4 flex justify-between items-center border-b border-gray-100 last:border-0">
     <div class="pr-4">
-      <p class="text-sm font-medium text-blue-500">
+      <p class=" ${data.done ? "line-through text-gray-500" : "text-sm font-medium text-blue-500"}">
         ${data.customerName} el ${data.dayOfWeek} ${dateNum} de ${(0, _configJs.months)[monthNum - 1]} a las ${data.startTime} para ${serviceClasses[data.service]} "${data.description}" - "${data.price}"
       </p>
     </div>
-    <label class="flex items-center gap-2 text-blue-800">Done</label>
+    ${!data.done ? `<label class="flex items-center gap-2 text-blue-800">Done</label>` : ""}
     <div>
-    <input type="checkbox" class="form-checkbox h-5 w-5 text-blue-500 focus:ring-blue-400 border-gray-300 rounded" />
+    <input type="checkbox" ${data.done ? "checked" : ""} class="checkbox h-5 w-5 text-blue-500 focus:ring-blue-400 border-gray-300 rounded" />
     <button class="btn-delete flex-shrink-0 text-gray-400 hover:text-red-600 p-1.5 rounded-full hover:bg-red-50 transition-colors focus:outline-none" aria-label="Eliminar cita">
       <svg class="w-5 h-5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
@@ -1104,6 +1115,15 @@ class AppointmentViews extends (0, _viewJsDefault.default) {
                 const id = +e.target.closest("li").dataset.id;
                 handler(id);
             }
+        });
+    }
+    handleDoneAppointment(handler) {
+        this._parentEl.addEventListener("click", function(e) {
+            const checkbox = e.target.closest(".checkbox");
+            if (!checkbox) return;
+            const id = +e.target.closest("li").dataset.id;
+            const completed = checkbox.checked;
+            handler(id, completed);
         });
     }
     resetUI() {

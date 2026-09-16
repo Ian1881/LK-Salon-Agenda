@@ -50,6 +50,15 @@ const sortAppointmentsByDate = function (data) {
   return sortedData;
 };
 
+export const markDoneAppointment = function (id, bool) {
+  const appointment = state.appointments.find((el) => el.id === id);
+
+  appointment.done = bool;
+
+  saveData();
+  console.log(state.appointments);
+};
+
 export const shiftWeek = function (direction) {
   const newMonday = new Date(state.anchorMonday);
   newMonday.setDate(newMonday.getDate() + direction);

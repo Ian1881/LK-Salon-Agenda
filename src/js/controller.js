@@ -1,7 +1,7 @@
-import * as model from './model.js';
-import FormView from './views/formView.js';
-import CalendarView from './views/calendarView.js';
-import AppointmentViews from './views/appointmentViews.js';
+import * as model from "./model.js";
+import FormView from "./views/formView.js";
+import CalendarView from "./views/calendarView.js";
+import AppointmentViews from "./views/appointmentViews.js";
 
 const controlAppointments = function (data) {
   const appData = model.createAppointment(data);
@@ -35,7 +35,11 @@ const removeAppointment = function (id) {
   controlWeekCalendar();
   controlAppointmentList();
   checkUI();
-  q;
+};
+
+const controlDoneAppointment = function (id, bool) {
+  model.markDoneAppointment(id, bool);
+  controlAppointmentList();
 };
 
 const checkUI = function () {
@@ -49,7 +53,7 @@ const checkUI = function () {
 const init = function () {
   FormView.getFormData(controlAppointments);
   CalendarView.addHandlerChangeWeek(controlCalendarChange);
-  window.addEventListener('load', function () {
+  window.addEventListener("load", function () {
     const data = model.getData();
     if (data) {
       AppointmentViews.renderAppointments(data);
@@ -57,6 +61,7 @@ const init = function () {
     }
   });
   AppointmentViews.handleRemoveAppointment(removeAppointment);
+  AppointmentViews.handleDoneAppointment(controlDoneAppointment);
   checkUI();
 };
 
