@@ -7,6 +7,13 @@ class AppointmentViews extends View {
   renderAppointments(dataArr) {
     if (!dataArr) return;
 
+    // Show the latest appointments first, leaving sooner appointments at the bottom.
+    const appointmentsByDateDescending = [...dataArr].sort(
+      (a, b) =>
+        new Date(`${b.date}T${b.startTime}`) -
+        new Date(`${a.date}T${a.startTime}`),
+    );
+
     const serviceClasses = {
       nail: "Uñas",
       hair: "Cabello",
@@ -14,7 +21,7 @@ class AppointmentViews extends View {
       pedicure: "Pedicure",
     };
 
-    const AppointmentLi = dataArr
+    const AppointmentLi = appointmentsByDateDescending
       .map((data) => {
         const monthNum = +data.date.split("-")[1];
         const dateNum = +data.date.split("-")[2];

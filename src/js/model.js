@@ -18,7 +18,6 @@ export const createAppointment = function (data) {
   state.appointments.push(appointment);
 
   state.appointments = saveData();
-  console.log(state.appointments);
   return state.appointments;
 };
 
@@ -42,10 +41,10 @@ export const getData = function () {
 };
 
 const sortAppointmentsByDate = function (data) {
-  const sortedData = data.toSorted((a, b) =>
-    new Date(`${b.date}T${b.startTime}`).localCompare(
-      new Date(`${a.date}T${a.startTime}`),
-    ),
+  const sortedData = data.toSorted(
+    (a, b) =>
+      new Date(`${a.date}T${a.startTime}`) -
+      new Date(`${b.date}T${b.startTime}`),
   );
   return sortedData;
 };
