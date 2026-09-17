@@ -1,6 +1,7 @@
 import * as model from "./model.js";
 import FormView from "./views/formView.js";
 import CalendarView from "./views/calendarView.js";
+import ModalView from "./views/modalView.js";
 import AppointmentViews from "./views/appointmentViews.js";
 
 const controlAppointments = function (data) {
@@ -37,6 +38,11 @@ const removeAppointment = function (id) {
   checkUI();
 };
 
+const controlOpenModal = function () {
+  const doneAppointments = model.state.appointments.filter((el) => el.done);
+  ModalView.generateRevenueMarkup(doneAppointments);
+};
+
 const controlDoneAppointment = function (id, bool) {
   model.markDoneAppointment(id, bool);
   controlAppointmentList();
@@ -51,18 +57,21 @@ const checkUI = function () {
 };
 
 const init = function () {
+  const data = model.getData();
+
+  if (data && data.length > 0) {
+    AppointmentViews.renderAppointments(data);
+    CalendarView.renderWeekCalendar(data, model.state.anchorMonday);
+  } else {
+    checkUI();
+  }
+
   FormView.getFormData(controlAppointments);
   CalendarView.addHandlerChangeWeek(controlCalendarChange);
-  window.addEventListener("load", function () {
-    const data = model.getData();
-    if (data) {
-      AppointmentViews.renderAppointments(data);
-      CalendarView.renderWeekCalendar(data, model.state.anchorMonday);
-    }
-  });
   AppointmentViews.handleRemoveAppointment(removeAppointment);
   AppointmentViews.handleDoneAppointment(controlDoneAppointment);
-  checkUI();
+  ModalView.addHandlerOpenModal(controlOpenModal);
+  ModalView.hideModal();
 };
 
 init();
@@ -70,7 +79,7 @@ init();
 if (module.hot) {
   module.hot.accept();
 }
-
-AppointmentViews.resetUI();
 // The calendar naturally renders an empty grid when state.appointments is empty.
-CalendarView.renderWeekCalendar([], model.state.anchorMonday);
+
+// AppointmentViews.resetUI();
+// CalendarView.renderWeekCalendar([], model.state.anchorMonday);

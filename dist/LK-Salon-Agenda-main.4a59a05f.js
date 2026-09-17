@@ -720,6 +720,8 @@ var _formViewJs = require("./views/formView.js");
 var _formViewJsDefault = parcelHelpers.interopDefault(_formViewJs);
 var _calendarViewJs = require("./views/calendarView.js");
 var _calendarViewJsDefault = parcelHelpers.interopDefault(_calendarViewJs);
+var _modalViewJs = require("./views/modalView.js");
+var _modalViewJsDefault = parcelHelpers.interopDefault(_modalViewJs);
 var _appointmentViewsJs = require("./views/appointmentViews.js");
 var _appointmentViewsJsDefault = parcelHelpers.interopDefault(_appointmentViewsJs);
 const controlAppointments = function(data) {
@@ -744,6 +746,10 @@ const removeAppointment = function(id) {
     controlAppointmentList();
     checkUI();
 };
+const controlOpenModal = function() {
+    const doneAppointments = _modelJs.state.appointments.filter((el)=>el.done);
+    (0, _modalViewJsDefault.default).generateRevenueMarkup(doneAppointments);
+};
 const controlDoneAppointment = function(id, bool) {
     _modelJs.markDoneAppointment(id, bool);
     controlAppointmentList();
@@ -756,26 +762,25 @@ const checkUI = function() {
     }
 };
 const init = function() {
+    const data = _modelJs.getData();
+    if (data && data.length > 0) {
+        (0, _appointmentViewsJsDefault.default).renderAppointments(data);
+        (0, _calendarViewJsDefault.default).renderWeekCalendar(data, _modelJs.state.anchorMonday);
+    } else checkUI();
     (0, _formViewJsDefault.default).getFormData(controlAppointments);
     (0, _calendarViewJsDefault.default).addHandlerChangeWeek(controlCalendarChange);
-    window.addEventListener("load", function() {
-        const data = _modelJs.getData();
-        if (data) {
-            (0, _appointmentViewsJsDefault.default).renderAppointments(data);
-            (0, _calendarViewJsDefault.default).renderWeekCalendar(data, _modelJs.state.anchorMonday);
-        }
-    });
     (0, _appointmentViewsJsDefault.default).handleRemoveAppointment(removeAppointment);
     (0, _appointmentViewsJsDefault.default).handleDoneAppointment(controlDoneAppointment);
-    checkUI();
+    (0, _modalViewJsDefault.default).addHandlerOpenModal(controlOpenModal);
+    (0, _modalViewJsDefault.default).hideModal();
 };
 init();
 if (module.hot) module.hot.accept();
-(0, _appointmentViewsJsDefault.default).resetUI();
-// The calendar naturally renders an empty grid when state.appointments is empty.
-(0, _calendarViewJsDefault.default).renderWeekCalendar([], _modelJs.state.anchorMonday);
+ // The calendar naturally renders an empty grid when state.appointments is empty.
+ // AppointmentViews.resetUI();
+ // CalendarView.renderWeekCalendar([], model.state.anchorMonday);
 
-},{"./model.js":"3QBkH","./views/formView.js":"8l9gb","./views/calendarView.js":"dU6v8","./views/appointmentViews.js":"bHusO","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"3QBkH":[function(require,module,exports,__globalThis) {
+},{"./model.js":"3QBkH","./views/formView.js":"8l9gb","./views/calendarView.js":"dU6v8","./views/appointmentViews.js":"bHusO","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","./views/modalView.js":"9vZck"}],"3QBkH":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "state", ()=>state);
@@ -818,7 +823,7 @@ const saveData = function() {
 const getData = function() {
     const unparsedData = localStorage.getItem("appointments");
     const data = JSON.parse(unparsedData);
-    if (!data) return;
+    if (!data) return [];
     state.appointments = [
         ...data
     ];
@@ -832,7 +837,6 @@ const markDoneAppointment = function(id, bool) {
     const appointment = state.appointments.find((el)=>el.id === id);
     appointment.done = bool;
     saveData();
-    console.log(state.appointments);
 };
 const shiftWeek = function(direction) {
     const newMonday = new Date(state.anchorMonday);
@@ -1141,6 +1145,81 @@ class AppointmentViews extends (0, _viewJsDefault.default) {
 }
 exports.default = new AppointmentViews(); //
 
-},{"./view.js":"2kjY2","../config.js":"2hPh4","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}]},["5DuvQ","7dWZ8"], "7dWZ8", "parcelRequire15f9", {})
+},{"./view.js":"2kjY2","../config.js":"2hPh4","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"9vZck":[function(require,module,exports,__globalThis) {
+var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
+parcelHelpers.defineInteropFlag(exports);
+var _viewJs = require("./view.js");
+var _viewJsDefault = parcelHelpers.interopDefault(_viewJs);
+class ModalView extends (0, _viewJsDefault.default) {
+    _parentEl = document.getElementById("revenue-modal");
+    _overlay = document.getElementById("modal-overlay");
+    _revenueContainer = document.getElementById("revenue-container");
+    _btnCloseModal = document.getElementById("btn-close-modal");
+    _appointmentModal = document.getElementById("open-modal-btn");
+    hideModal() {
+        this._btnCloseModal.addEventListener("click", ()=>{
+            this._parentEl.classList.add("hidden");
+        });
+        this._overlay.addEventListener("click", ()=>{
+            this._parentEl.classList.add("hidden");
+        });
+    }
+    addHandlerOpenModal(handler) {
+        this._appointmentModal.addEventListener("click", function(e) {
+            e.preventDefault();
+            handler();
+        });
+    }
+    generateRevenueMarkup(data) {
+        const getPrice = (price)=>Number(String(price).replace(/[^0-9.]/g, "")) || 0;
+        const totalRevenue = data.reduce((acc, cur)=>acc + getPrice(cur.price), 0);
+        const nailsRevenue = data.filter((el)=>el.service === "nail").reduce((acc, cur)=>acc + getPrice(cur.price), 0);
+        const hairRevenue = data.filter((el)=>el.service === "hair").reduce((acc, cur)=>acc + getPrice(cur.price), 0);
+        const tattooRevenue = data.filter((el)=>el.service === "tattoo").reduce((acc, cur)=>acc + getPrice(cur.price), 0);
+        const pedicureRevenue = data.filter((el)=>el.service === "pedicure").reduce((acc, cur)=>acc + getPrice(cur.price), 0);
+        const markup = `
+      <div class="border-b pb-3 mb-4">
+        <h3 class="text-xl font-bold text-gray-900">Resumen del Mes</h3>
+        <p class="text-xs text-gray-500">Ingresos por citas completadas</p>
+      </div>
+
+      <div class="bg-indigo-600 text-white rounded-xl p-4 mb-5 text-center shadow-sm">
+        <span class="text-xs font-medium uppercase tracking-wider text-indigo-200">Total Generado</span>
+        <p class="text-3xl font-extrabold mt-1">C$${totalRevenue}</p>
+      </div>
+
+      <div>
+        <h4 class="text-sm font-semibold text-gray-700 mb-3">Por Servicio</h4>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="p-3 bg-pink-50 border border-pink-200 rounded-xl">
+            <span class="text-xs font-semibold text-pink-800">U\xf1as</span>
+            <p class="text-base font-bold text-pink-950">C$${nailsRevenue}</p>
+          </div>
+          <div class="p-3 bg-teal-50 border border-teal-200 rounded-xl">
+            <span class="text-xs font-semibold text-teal-800">Cabello</span>
+            <p class="text-base font-bold text-teal-950">C$${hairRevenue}</p>
+          </div>
+          <div class="p-3 bg-purple-50 border border-purple-200 rounded-xl">
+            <span class="text-xs font-semibold text-purple-800">Tatuaje</span>
+            <p class="text-base font-bold text-purple-950">C$${tattooRevenue}</p>
+          </div>
+          <div class="p-3 bg-orange-50 border border-orange-200 rounded-xl">
+            <span class="text-xs font-semibold text-orange-800">Pedicure</span>
+            <p class="text-base font-bold text-orange-950">C$${pedicureRevenue}</p>
+          </div>
+        </div>
+      </div>
+    `;
+        this._revenueContainer.innerHTML = "";
+        this._revenueContainer.insertAdjacentHTML("afterbegin", markup);
+        this.openModal();
+    }
+    openModal() {
+        this._parentEl.classList.remove("hidden");
+    }
+}
+exports.default = new ModalView();
+
+},{"./view.js":"2kjY2","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}]},["5DuvQ","7dWZ8"], "7dWZ8", "parcelRequire15f9", {})
 
 //# sourceMappingURL=LK-Salon-Agenda-main.4a59a05f.js.map

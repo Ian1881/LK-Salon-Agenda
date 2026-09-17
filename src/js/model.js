@@ -36,7 +36,7 @@ export const saveData = function () {
 export const getData = function () {
   const unparsedData = localStorage.getItem("appointments");
   const data = JSON.parse(unparsedData);
-  if (!data) return;
+  if (!data) return [];
   state.appointments = [...data];
   return state.appointments;
 };
@@ -56,7 +56,6 @@ export const markDoneAppointment = function (id, bool) {
   appointment.done = bool;
 
   saveData();
-  console.log(state.appointments);
 };
 
 export const shiftWeek = function (direction) {
