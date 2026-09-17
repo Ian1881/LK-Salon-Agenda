@@ -1,98 +1,90 @@
-<!DOCTYPE html><html lang="en"><head>
-    <link rel="icon" type="image/png" href="/favicon.2dbccd9b.png">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Agenda Personal</title>
-    <script defer="" type="module" src="/LK-Salon-Agenda-main.4a59a05f.js"></script>
-    <script src="https://cdn.tailwindcss.com"></script>
-  </head>
-  <body class="bg-gray-50 text-gray-800 font-sans antialiased">
-    <div class="max-w-6xl mx-auto p-4 md:p-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!DOCTYPE html><html lang=en><link rel=icon type=image/png href=/favicon.3b5f80ab.png><meta charset=UTF-8><meta name=viewport content="width=device-width, initial-scale=1.0"><title>Agenda Personal</title><script defer type=module src=/LK-Salon-Agenda-main.cf433515.js></script><script src=https://cdn.tailwindcss.com></script><body class="antialiased bg-gray-50 font-sans text-gray-800">
+    <div class="gap-6 grid grid-cols-1 lg:grid-cols-3 max-w-6xl md:p-6 mx-auto p-4">
       <header class="col-span-1 lg:col-span-3 mb-4">
-        <h1 class="text-3xl font-bold text-gray-900">Agenda Propia</h1>
-        <p class="text-gray-500">Maneja todas tus citas</p>
+        <h1 class="font-bold text-3xl text-gray-900">Agenda Propia</h1>
+        <p class=text-gray-500>Maneja todas tus citas</p>
       </header>
 
-      <aside class="col-span-1 bg-white p-6 rounded-lg shadow-sm border border-gray-200 h-fit">
-        <h2 class="text-xl font-semibold mb-4 border-b pb-2">Nueva Cita</h2>
+      <aside class="bg-white border border-gray-200 col-span-1 h-fit p-6 rounded-lg shadow-sm">
+        <h2 class="border-b font-semibold mb-4 pb-2 text-xl">Nueva Cita</h2>
 
-        <form id="appointment-form" class="space-y-4">
+        <form id=appointment-form class=space-y-4>
           <div>
-            <label for="client-name" class="block text-sm font-medium text-gray-700">Nombre del cliente</label>
-            <input type="text" id="client-name" required="" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2 border">
+            <label for=client-name class="block font-medium text-gray-700 text-sm">Nombre del cliente</label>
+            <input id=client-name required class="block border border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 mt-1 p-2 rounded-md shadow-sm sm:text-sm w-full">
           </div>
 
           <div>
-            <label for="service-type" class="block text-sm font-medium text-gray-700">Servicio</label>
-            <select id="service-type" required="" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2 border">
-              <option value="" disabled="" selected="">
+            <label for=service-type class="block font-medium text-gray-700 text-sm">Servicio</label>
+            <select id=service-type required class="block border border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 mt-1 p-2 rounded-md shadow-sm sm:text-sm w-full">
+              <option value disabled selected>
                 Selecciona el Servicio...
               </option>
-              <option value="nail">Uñas</option>
-              <option value="hair">Cabello</option>
-              <option value="pedicure">Pedicure</option>
-              <option value="tattoo">Tatuaje</option>
+              <option value=nail>Uñas</option>
+              <option value=hair>Cabello</option>
+              <option value=pedicure>Pedicure</option>
+              <option value=tattoo>Tatuaje</option>
             </select>
           </div>
           <div>
-            <label for="description" class="block text-sm font-medium text-gray-700">Descripcion</label>
-            <input type="text" id="service-description" required="" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2 border">
+            <label for=description class="block font-medium text-gray-700 text-sm">Descripcion</label>
+            <input id=service-description required class="block border border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 mt-1 p-2 rounded-md shadow-sm sm:text-sm w-full">
           </div>
           <div>
-            <label for="price" class="block text-sm font-medium text-gray-700">Precio</label>
-            <input type="number" inputmode="decimal" id="service-price" required="" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2 border">
+            <label for=price class="block font-medium text-gray-700 text-sm">Precio</label>
+            <input type=number inputmode=decimal id=service-price required class="block border border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 mt-1 p-2 rounded-md shadow-sm sm:text-sm w-full">
           </div>
           <div>
-            <label for="appointment-date" class="block text-sm font-medium text-gray-700">Fecha</label>
-            <input type="date" id="appointment-date" required="" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2 border">
+            <label for=appointment-date class="block font-medium text-gray-700 text-sm">Fecha</label>
+            <input type=date id=appointment-date required class="block border border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 mt-1 p-2 rounded-md shadow-sm sm:text-sm w-full">
           </div>
 
-          <div class="grid grid-cols-2 gap-4">
+          <div class="gap-4 grid grid-cols-2">
             <div>
-              <label for="start-time" class="block text-sm font-medium text-gray-700">Hora de Inicio</label>
-              <input type="time" id="start-time" required="" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2 border">
+              <label for=start-time class="block font-medium text-gray-700 text-sm">Hora de Inicio</label>
+              <input type=time id=start-time required class="block border border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 mt-1 p-2 rounded-md shadow-sm sm:text-sm w-full">
             </div>
             <div>
-              <label for="duration" class="block text-sm font-medium text-gray-700">Duracion (hrs)</label>
-              <input type="number" inputmode="numeric" id="duration" step="0.5" min="0.5" required="" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2 border">
+              <label for=duration class="block font-medium text-gray-700 text-sm">Duracion (hrs)</label>
+              <input type=number inputmode=numeric id=duration step=0.5 min=0.5 required class="block border border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 mt-1 p-2 rounded-md shadow-sm sm:text-sm w-full">
             </div>
           </div>
 
-          <button type="submit" class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 mt-4">
+          <button class="bg-indigo-600 border border-transparent flex focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 font-medium hover:bg-indigo-700 justify-center mt-4 px-4 py-2 rounded-md shadow-sm text-sm text-white w-full">
             Añadir Cita
           </button>
         </form>
       </aside>
 
       <main class="col-span-1 lg:col-span-2 space-y-6">
-        <section id="calendar-container" class="bg-white p-4 sm:p-6 rounded-lg shadow-sm border border-gray-200">
-          <div id="btn-div" class="flex flex-col sm:flex-row justify-between sm:items-center gap-3 mb-4 border-b pb-2">
-            <h2 class="text-xl font-semibold">Agenda Actual</h2>
+        <section id=calendar-container class="bg-white border border-gray-200 p-4 rounded-lg shadow-sm sm:p-6">
+          <div id=btn-div class="border-b flex flex-col gap-3 justify-between mb-4 pb-2 sm:flex-row sm:items-center">
+            <h2 class="font-semibold text-xl">Agenda Actual</h2>
             <div class="flex items-center justify-between sm:justify-end space-x-2">
-              <button id="btn-prev-week" class="text-gray-500 hover:text-gray-700 btn btn-prev-week">
+              <button id=btn-prev-week class="btn btn-prev-week hover:text-gray-700 text-gray-500">
                 ← Anterior
               </button>
-              <span id="current-date-range" class="font-medium text-sm">Cargando...</span>
-              <button id="btn-next-week" class="text-gray-500 hover:text-gray-700 btn btn-next-week">
+              <span id=current-date-range class="font-medium text-sm">Cargando...</span>
+              <button id=btn-next-week class="btn btn-next-week hover:text-gray-700 text-gray-500">
                 Siguiente →
               </button>
             </div>
           </div>
 
-          <div class="w-full space-y-4">
-            <div class="flex items-center justify-between text-xs px-1">
-              <span class="text-gray-500 font-medium">Servicios:</span>
+          <div class="space-y-4 w-full">
+            <div class="flex items-center justify-between px-1 text-xs">
+              <span class="font-medium text-gray-500">Servicios:</span>
               <div class="flex space-x-3">
-                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-pink-500"></span><span class="text-gray-600">Uñas</span></span>
-                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-teal-500"></span><span class="text-gray-600">Cabello</span></span>
-                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-purple-500"></span><span class="text-gray-600">Tattoo</span></span>
-                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-orange-500"></span><span class="text-gray-600">Pedicure</span></span>
+                <span class="flex gap-1 items-center"><span class="bg-pink-500 h-2.5 rounded-full w-2.5"></span><span class=text-gray-600>Uñas</span></span>
+                <span class="flex gap-1 items-center"><span class="bg-teal-500 h-2.5 rounded-full w-2.5"></span><span class=text-gray-600>Cabello</span></span>
+                <span class="flex gap-1 items-center"><span class="bg-purple-500 h-2.5 rounded-full w-2.5"></span><span class=text-gray-600>Tattoo</span></span>
+                <span class="flex gap-1 items-center"><span class="bg-orange-500 h-2.5 rounded-full w-2.5"></span><span class=text-gray-600>Pedicure</span></span>
               </div>
             </div>
 
-            <div class="w-full overflow-x-auto pb-4">
+            <div class="overflow-x-auto pb-4 w-full">
               <div class="min-w-[750px] space-y-2">
-                <div class="grid grid-cols-7 gap-1 sm:gap-2 text-center text-xs font-semibold text-gray-500 border-b pb-2">
+                <div class="border-b font-semibold gap-1 grid grid-cols-7 pb-2 sm:gap-2 text-center text-gray-500 text-xs">
                   <div>Lun</div>
                   <div>Mar</div>
                   <div>Mier</div>
@@ -102,82 +94,82 @@
                   <div>Dom</div>
                 </div>
 
-                <div id="week-calendar" class="grid grid-cols-7 gap-1 sm:gap-2">
-                  <div class="min-h-[110px] p-1.5 border border-dashed border-gray-200 rounded-lg bg-gray-50/50 flex flex-col justify-between">
-                    <div class="flex justify-between items-center">
-                      <span class="text-xs font-semibold text-gray-400">11</span>
+                <div id=week-calendar class="gap-1 grid grid-cols-7 sm:gap-2">
+                  <div class="bg-gray-50/50 border border-dashed border-gray-200 flex flex-col justify-between min-h-[110px] p-1.5 rounded-lg">
+                    <div class="flex items-center justify-between">
+                      <span class="font-semibold text-gray-400 text-xs">11</span>
                     </div>
-                    <div class="flex-1 flex items-center justify-center">
-                      <span class="text-xs text-gray-400 italic">Sin Citas</span>
-                    </div>
-                    <span class="text-[10px] text-gray-400">Libre</span>
-                  </div>
-
-                  <div class="min-h-[110px] p-1.5 border border-dashed border-gray-200 rounded-lg bg-gray-50/50 flex flex-col justify-between">
-                    <div class="flex justify-between items-center">
-                      <span class="text-xs font-semibold text-gray-400">11</span>
-                    </div>
-                    <div class="flex-1 flex items-center justify-center">
-                      <span class="text-xs text-gray-400 italic">Sin Citas</span>
+                    <div class="flex flex-1 items-center justify-center">
+                      <span class="italic text-gray-400 text-xs">Sin Citas</span>
                     </div>
                     <span class="text-[10px] text-gray-400">Libre</span>
                   </div>
 
-                  <div class="min-h-[110px] p-1.5 border border-dashed border-gray-200 rounded-lg bg-gray-50/50 flex flex-col justify-between">
-                    <div class="flex justify-between items-center">
-                      <span class="text-xs font-semibold text-gray-400">11</span>
+                  <div class="bg-gray-50/50 border border-dashed border-gray-200 flex flex-col justify-between min-h-[110px] p-1.5 rounded-lg">
+                    <div class="flex items-center justify-between">
+                      <span class="font-semibold text-gray-400 text-xs">11</span>
                     </div>
-                    <div class="flex-1 flex items-center justify-center">
-                      <span class="text-xs text-gray-400 italic">Sin Citas</span>
-                    </div>
-                    <span class="text-[10px] text-gray-400">Libre</span>
-                  </div>
-
-                  <div class="min-h-[110px] p-1.5 border border-dashed border-gray-200 rounded-lg bg-gray-50/50 flex flex-col justify-between">
-                    <div class="flex justify-between items-center">
-                      <span class="text-xs font-semibold text-gray-400">11</span>
-                    </div>
-                    <div class="flex-1 flex items-center justify-center">
-                      <span class="text-xs text-gray-400 italic">Sin Citas</span>
+                    <div class="flex flex-1 items-center justify-center">
+                      <span class="italic text-gray-400 text-xs">Sin Citas</span>
                     </div>
                     <span class="text-[10px] text-gray-400">Libre</span>
                   </div>
 
-                  <div class="min-h-[110px] p-1.5 border border-dashed border-gray-200 rounded-lg bg-gray-50/50 flex flex-col justify-between">
-                    <div class="flex justify-between items-center">
-                      <span class="text-xs font-semibold text-gray-400">14</span>
+                  <div class="bg-gray-50/50 border border-dashed border-gray-200 flex flex-col justify-between min-h-[110px] p-1.5 rounded-lg">
+                    <div class="flex items-center justify-between">
+                      <span class="font-semibold text-gray-400 text-xs">11</span>
                     </div>
-                    <div class="flex-1 flex items-center justify-center">
-                      <span class="text-xs text-gray-400 italic">Sin Citas</span>
+                    <div class="flex flex-1 items-center justify-center">
+                      <span class="italic text-gray-400 text-xs">Sin Citas</span>
                     </div>
                     <span class="text-[10px] text-gray-400">Libre</span>
                   </div>
 
-                  <div class="min-h-[110px] p-1.5 border border-gray-200 rounded-lg bg-white flex flex-col justify-between hover:border-indigo-400 transition-colors cursor-pointer shadow-sm">
-                    <div class="flex justify-between items-center">
-                      <span class="text-xs font-bold text-gray-700">15</span>
-                      <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">3 Citas</span>
+                  <div class="bg-gray-50/50 border border-dashed border-gray-200 flex flex-col justify-between min-h-[110px] p-1.5 rounded-lg">
+                    <div class="flex items-center justify-between">
+                      <span class="font-semibold text-gray-400 text-xs">11</span>
                     </div>
-                    <div class="space-y-1 my-1">
-                      <div class="text-[10px] px-1.5 py-0.5 rounded bg-pink-100 text-pink-800 font-medium truncate border border-pink-200">
+                    <div class="flex flex-1 items-center justify-center">
+                      <span class="italic text-gray-400 text-xs">Sin Citas</span>
+                    </div>
+                    <span class="text-[10px] text-gray-400">Libre</span>
+                  </div>
+
+                  <div class="bg-gray-50/50 border border-dashed border-gray-200 flex flex-col justify-between min-h-[110px] p-1.5 rounded-lg">
+                    <div class="flex items-center justify-between">
+                      <span class="font-semibold text-gray-400 text-xs">14</span>
+                    </div>
+                    <div class="flex flex-1 items-center justify-center">
+                      <span class="italic text-gray-400 text-xs">Sin Citas</span>
+                    </div>
+                    <span class="text-[10px] text-gray-400">Libre</span>
+                  </div>
+
+                  <div class="bg-white border border-gray-200 cursor-pointer flex flex-col hover:border-indigo-400 justify-between min-h-[110px] p-1.5 rounded-lg shadow-sm transition-colors">
+                    <div class="flex items-center justify-between">
+                      <span class="font-bold text-gray-700 text-xs">15</span>
+                      <span class="bg-amber-100 font-semibold px-1.5 py-0.5 rounded text-[10px] text-amber-800">3 Citas</span>
+                    </div>
+                    <div class="my-1 space-y-1">
+                      <div class="bg-pink-100 border border-pink-200 font-medium px-1.5 py-0.5 rounded text-[10px] text-pink-800 truncate">
                         09:00 - Ejemplo
                       </div>
-                      <div class="text-[10px] px-1.5 py-0.5 rounded bg-teal-100 text-teal-800 font-medium truncate border border-teal-200">
+                      <div class="bg-teal-100 border border-teal-200 font-medium px-1.5 py-0.5 rounded text-[10px] text-teal-800 truncate">
                         11:30 - Ejemplo
                       </div>
-                      <div class="text-[10px] px-1.5 py-0.5 rounded bg-purple-100 text-purple-800 font-medium truncate border border-purple-200">
+                      <div class="bg-purple-100 border border-purple-200 font-medium px-1.5 py-0.5 rounded text-[10px] text-purple-800 truncate">
                         14:00 - Ejemplo
                       </div>
                     </div>
-                    <span class="text-[10px] text-amber-700 font-medium">Agenda Llena</span>
+                    <span class="font-medium text-[10px] text-amber-700">Agenda Llena</span>
                   </div>
 
-                  <div class="min-h-[110px] p-1.5 border border-dashed border-gray-200 rounded-lg bg-gray-50/50 flex flex-col justify-between">
-                    <div class="flex justify-between items-center">
-                      <span class="text-xs font-semibold text-gray-400">16</span>
+                  <div class="bg-gray-50/50 border border-dashed border-gray-200 flex flex-col justify-between min-h-[110px] p-1.5 rounded-lg">
+                    <div class="flex items-center justify-between">
+                      <span class="font-semibold text-gray-400 text-xs">16</span>
                     </div>
-                    <div class="flex-1 flex items-center justify-center">
-                      <span class="text-xs text-gray-400 italic">Sin Citas</span>
+                    <div class="flex flex-1 items-center justify-center">
+                      <span class="italic text-gray-400 text-xs">Sin Citas</span>
                     </div>
                     <span class="text-[10px] text-gray-400">Libre</span>
                   </div>
@@ -187,92 +179,90 @@
           </div>
         </section>
 
-        <section class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
-          <div class="flex justify-between items-center border-b pb-2 mb-4">
-            <h2 class="text-xl font-semibold">Todas las Citas</h2>
-            <button class="flex py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" id="open-modal-btn">
+        <section class="bg-white border border-gray-200 p-6 rounded-lg shadow-sm">
+          <div class="border-b flex items-center justify-between mb-4 pb-2">
+            <h2 class="font-semibold text-xl">Todas las Citas</h2>
+            <button class="bg-indigo-600 border border-transparent flex focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 font-medium hover:bg-indigo-700 px-4 py-2 rounded-md shadow-sm text-sm text-white" id=open-modal-btn>
               Citas del Mes
             </button>
           </div>
-          <ul id="appointments-list" class="divide-y divide-gray-200">
-            <li class="py-4 flex justify-between items-center opacity-50">
+          <ul id=appointments-list class="divide-gray-200 divide-y">
+            <li class="flex items-center justify-between opacity-50 py-4">
               <div>
-                <p class="text-sm font-medium text-gray-900">
+                <p class="font-medium text-gray-900 text-sm">
                   Sin citas todavia
                 </p>
-                <p class="text-sm text-gray-500">Añade una cita</p>
+                <p class="text-gray-500 text-sm">Añade una cita</p>
               </div>
             </li>
           </ul>
         </section>
 
-        <section id="revenue-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gray-900/50 backdrop-blur-sm hidden">
-          <div id="modal-overlay" class="absolute inset-0"></div>
+        <section id=revenue-modal class="backdrop-blur-sm bg-gray-900/50 fixed flex hidden inset-0 items-center justify-center p-4 z-50">
+          <div id=modal-overlay class="absolute inset-0"></div>
 
-          <div class="relative w-full max-w-md bg-white rounded-2xl shadow-2xl p-6 z-10 overflow-hidden transition-all">
-            <button id="btn-close-modal" type="button" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 hover:bg-gray-100 p-1.5 rounded-full transition-colors" aria-label="Cerrar modal">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-              </svg>
+          <div class="bg-white max-w-md overflow-hidden p-6 relative rounded-2xl shadow-2xl transition-all w-full z-10">
+            <button id=btn-close-modal type=button class="absolute hover:bg-gray-100 hover:text-gray-600 p-1.5 right-4 rounded-full text-gray-400 top-4 transition-colors" aria-label="Cerrar modal">
+              <svg fill=none stroke=currentColor class="h-5 w-5" viewBox="0 0 24 24"><path stroke-linecap=round stroke-linejoin=round stroke-width=2 d="M6 18 18 6M6 6l12 12"/></svg>
             </button>
 
-            <div id="revenue-container">
-              <div class="border-b pb-3 mb-4">
-                <h3 class="text-xl font-bold text-gray-900">Resumen del Mes</h3>
-                <p class="text-xs text-gray-500">Ingresos por citas</p>
+            <div id=revenue-container>
+              <div class="border-b mb-4 pb-3">
+                <h3 class="font-bold text-gray-900 text-xl">Resumen del Mes</h3>
+                <p class="text-gray-500 text-xs">Ingresos por citas</p>
               </div>
 
-              <div class="bg-indigo-600 text-white rounded-xl p-4 mb-5 text-center shadow-sm">
-                <span class="text-xs font-medium uppercase tracking-wider text-indigo-200">
+              <div class="bg-indigo-600 mb-5 p-4 rounded-xl shadow-sm text-center text-white">
+                <span class="font-medium text-indigo-200 text-xs tracking-wider uppercase">
                   Total Generado
                 </span>
-                <p id="total-monthly-revenue" class="text-3xl font-extrabold mt-1">
+                <p id=total-monthly-revenue class="font-extrabold mt-1 text-3xl">
                   C$0
                 </p>
               </div>
 
               <div>
-                <h4 class="text-sm font-semibold text-gray-700 mb-3">
+                <h4 class="font-semibold mb-3 text-gray-700 text-sm">
                   Por Servicio
                 </h4>
 
-                <div class="grid grid-cols-2 gap-3">
-                  <div class="p-3 bg-pink-50 border border-pink-200 rounded-xl">
-                    <div class="flex items-center space-x-1.5 mb-1">
-                      <span class="w-2.5 h-2.5 rounded-full bg-pink-500"></span>
-                      <span class="text-xs font-semibold text-pink-800">Uñas</span>
+                <div class="gap-3 grid grid-cols-2">
+                  <div class="bg-pink-50 border border-pink-200 p-3 rounded-xl">
+                    <div class="flex items-center mb-1 space-x-1.5">
+                      <span class="bg-pink-500 h-2.5 rounded-full w-2.5"></span>
+                      <span class="font-semibold text-pink-800 text-xs">Uñas</span>
                     </div>
-                    <p id="revenue-unas" class="text-base font-bold text-pink-950">
+                    <p id=revenue-unas class="font-bold text-base text-pink-950">
                       C$0
                     </p>
                   </div>
 
-                  <div class="p-3 bg-teal-50 border border-teal-200 rounded-xl">
-                    <div class="flex items-center space-x-1.5 mb-1">
-                      <span class="w-2.5 h-2.5 rounded-full bg-teal-500"></span>
-                      <span class="text-xs font-semibold text-teal-800">Cabello</span>
+                  <div class="bg-teal-50 border border-teal-200 p-3 rounded-xl">
+                    <div class="flex items-center mb-1 space-x-1.5">
+                      <span class="bg-teal-500 h-2.5 rounded-full w-2.5"></span>
+                      <span class="font-semibold text-teal-800 text-xs">Cabello</span>
                     </div>
-                    <p id="revenue-cabello" class="text-base font-bold text-teal-950">
+                    <p id=revenue-cabello class="font-bold text-base text-teal-950">
                       C$0
                     </p>
                   </div>
 
-                  <div class="p-3 bg-purple-50 border border-purple-200 rounded-xl">
-                    <div class="flex items-center space-x-1.5 mb-1">
-                      <span class="w-2.5 h-2.5 rounded-full bg-purple-500"></span>
-                      <span class="text-xs font-semibold text-purple-800">Tatuaje</span>
+                  <div class="bg-purple-50 border border-purple-200 p-3 rounded-xl">
+                    <div class="flex items-center mb-1 space-x-1.5">
+                      <span class="bg-purple-500 h-2.5 rounded-full w-2.5"></span>
+                      <span class="font-semibold text-purple-800 text-xs">Tatuaje</span>
                     </div>
-                    <p id="revenue-tattoo" class="text-base font-bold text-purple-950">
+                    <p id=revenue-tattoo class="font-bold text-base text-purple-950">
                       C$0
                     </p>
                   </div>
 
-                  <div class="p-3 bg-orange-50 border border-orange-200 rounded-xl">
-                    <div class="flex items-center space-x-1.5 mb-1">
-                      <span class="w-2.5 h-2.5 rounded-full bg-orange-500"></span>
-                      <span class="text-xs font-semibold text-orange-800">Pedicure</span>
+                  <div class="bg-orange-50 border border-orange-200 p-3 rounded-xl">
+                    <div class="flex items-center mb-1 space-x-1.5">
+                      <span class="bg-orange-500 h-2.5 rounded-full w-2.5"></span>
+                      <span class="font-semibold text-orange-800 text-xs">Pedicure</span>
                     </div>
-                    <p id="revenue-pedicure" class="text-base font-bold text-orange-950">
+                    <p id=revenue-pedicure class="font-bold text-base text-orange-950">
                       C$0
                     </p>
                   </div>
@@ -285,4 +275,3 @@
     </div>
   
 
-</body></html>

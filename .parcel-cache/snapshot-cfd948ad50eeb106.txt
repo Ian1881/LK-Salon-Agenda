@@ -1,6 +1,7 @@
-4140
-86/home/Ian/Documents/My apps/LK-Salon-Agenda-main/dist/LK-Salon-Agenda-main.4a59a05f.js1789609006439527946 0
-53/home/Ian/Documents/My apps/LK-Salon-Agenda-main/dist1789609006443815662 1
+4143
+86/home/Ian/Documents/My apps/LK-Salon-Agenda-main/dist/LK-Salon-Agenda-main.cf433515.js1789613436261660551 0
+86/home/Ian/Documents/My apps/LK-Salon-Agenda-main/dist/LK-Salon-Agenda-main.4a59a05f.js1789612893761706269 0
+53/home/Ian/Documents/My apps/LK-Salon-Agenda-main/dist1789613436263661354 1
 108/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/.bin/node-gyp-build-optional-packages-optional1789585465120431934 0
 104/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/.bin/node-gyp-build-optional-packages-test1789585465120431934 0
 94/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/.bin/download-msgpackr-prebuilds1789585465120431934 0
@@ -85,6 +86,7 @@
 130/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/node-gyp-build-optional-packages/node_modules/detect-libc/index.d.ts1789585461721348500 0
 134/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/node-gyp-build-optional-packages/node_modules/detect-libc/lib/process.js1789585461717402038 0
 138/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/node-gyp-build-optional-packages/node_modules/detect-libc/lib/detect-libc.js1789585461706401941 0
+74/home/Ian/Documents/My apps/LK-Salon-Agenda-main/dist/favicon.3b5f80ab.png1789613436188461359 0
 107/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/node-gyp-build-optional-packages/node_modules1789585461438030784 1
 94/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/node-gyp-build-optional-packages1789585461710711976 1
 92/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/lightningcss/node/targets.d.ts1789585461729273761 0
@@ -446,7 +448,7 @@
 104/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/caniuse-lite/data/features/wasm-threads.js1789585461966167481 0
 99/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/caniuse-lite/data/features/pointer.js1789585461942306995 0
 106/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/caniuse-lite/data/features/pointer-events.js1789585461942162341 0
-74/home/Ian/Documents/My apps/LK-Salon-Agenda-main/dist/favicon.2dbccd9b.png1789600161596819633 0
+74/home/Ian/Documents/My apps/LK-Salon-Agenda-main/dist/favicon.2dbccd9b.png1789610150764512527 0
 96/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/caniuse-lite/data/features/ping.js1789585461941311638 0
 81/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/lmdb/dist/index.cjs1789585462271406905 0
 99/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/caniuse-lite/data/features/picture.js1789585461941191924 0
@@ -1313,7 +1315,7 @@
 87/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/msgpackr-extract/index.js1789585461711401985 0
 75/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/@parcel/graph1789585462925275459 1
 79/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/@parcel/utils/src1789585464020914582 1
-90/home/Ian/Documents/My apps/LK-Salon-Agenda-main/dist/LK-Salon-Agenda-main.4a59a05f.js.map1789609006443643729 0
+90/home/Ian/Documents/My apps/LK-Salon-Agenda-main/dist/LK-Salon-Agenda-main.4a59a05f.js.map1789612893762817991 0
 117/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/@parcel/transformer-posthtml/src/PostHTMLTransformer.js1789585463055413792 0
 114/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/@parcel/package-manager/test/fixtures/packages/peers1789585463632418861 1
 93/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/caniuse-lite/data/regions/MG.js1789585461922172275 0
@@ -1410,7 +1412,7 @@
 88/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/@parcel/transformer-js/lib1789585463099855773 1
 106/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/caniuse-lite/data/features/xml-serializer.js1789585461972721335 0
 100/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/@parcel/transformer-image/package.json1789585463113123710 0
-64/home/Ian/Documents/My apps/LK-Salon-Agenda-main/src/js/model.js1789608232095593675 0
+64/home/Ian/Documents/My apps/LK-Salon-Agenda-main/src/js/model.js1789612177562785055 0
 109/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/lmdb/dependencies/lmdb/libraries/liblmdb/midl.c1789585462250406720 0
 93/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/@swc/helpers/esm/_call_super.js1789585461836558405 0
 106/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/@swc/helpers/_/_async_generator/package.json1789585461857130733 0
@@ -1977,7 +1979,7 @@
 98/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/@swc/helpers/_/_class_name_tdz_error1789585461860741932 1
 79/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/parcel/src/cli.js1789585463919526666 0
 112/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/@parcel/core/test/fixtures/invalid-source-not-file1789585464019355142 1
-64/home/Ian/Documents/My apps/LK-Salon-Agenda-main/dist/index.html1789607868944870734 0
+64/home/Ian/Documents/My apps/LK-Salon-Agenda-main/dist/index.html1789613436260461978 0
 107/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/@parcel/core/test/ParcelConfigRequest.test.js1789585463946195627 0
 104/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/@parcel/core/test/fixtures/parcel/index.js1789585463902076635 0
 122/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/@parcel/core/test/fixtures/local-plugin-config-pkg/.parcelrc1789585463848179065 0
@@ -2058,11 +2060,11 @@
 96/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/@parcel/core/src/resolveOptions.js1789585463960703884 0
 66/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/.bin1789585465120431934 1
 107/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/caniuse-lite/data/features/getrandomvalues.js1789585461852319270 0
-59/home/Ian/Documents/My apps/LK-Salon-Agenda-main/index.html1789607868906593885 0
+59/home/Ian/Documents/My apps/LK-Salon-Agenda-main/index.html1789613404205186108 0
 96/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/@parcel/utils/test/urlJoin.test.js1789585464020914582 0
 80/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/@parcel/logger/src1789585463793420276 1
 107/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/caniuse-lite/data/features/media-fragments.js1789585461918717812 0
-69/home/Ian/Documents/My apps/LK-Salon-Agenda-main/src/js/controller.js1789609017176562706 0
+69/home/Ian/Documents/My apps/LK-Salon-Agenda-main/src/js/controller.js1789612893717345879 0
 83/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/@parcel/namer-default1789585463508417772 1
 87/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/@parcel/namer-default/lib1789585463508417772 1
 95/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/@parcel/packager-svg/package.json1789585463318564461 0
@@ -2110,7 +2112,7 @@
 107/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/underscore/amd/_createPredicateIndexFinder.js1789585463774776697 0
 101/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/caniuse-lite/data/features/png-alpha.js1789585461942025110 0
 94/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/@parcel/transformer-json/LICENSE1789585463083414038 0
-81/home/Ian/Documents/My apps/LK-Salon-Agenda-main/src/js/views/appointmentViews.js1789608396208882782 0
+81/home/Ian/Documents/My apps/LK-Salon-Agenda-main/src/js/views/appointmentViews.js1789610150658791657 0
 131/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/@parcel/core/test/fixtures/invalid-target-source-missing/package.json1789585464020341291 0
 109/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/caniuse-lite/data/features/custom-elementsv1.js1789585461822317456 0
 100/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/@parcel/core/test/EntryRequest.test.js1789585463886327931 0
@@ -2122,7 +2124,7 @@
 103/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/@swc/helpers/cjs/_array_like_to_array.cjs1789585461809299895 0
 48/home/Ian/Documents/My apps/LK-Salon-Agenda-main1789591485643337591 1
 104/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/@parcel/packager-js/src/CJSOutputFormat.js1789585463325077180 0
-74/home/Ian/Documents/My apps/LK-Salon-Agenda-main/src/js/views/modalView.js1789609006396794405 0
+74/home/Ian/Documents/My apps/LK-Salon-Agenda-main/src/js/views/modalView.js1789611777264244169 0
 93/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/caniuse-lite/data/regions/TZ.js1789585461959878048 0
 102/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/caniuse-lite/data/features/use-strict.js1789585461961123414 0
 103/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/@parcel/core/test/fixtures/common-targets1789585464014515725 1
@@ -2242,7 +2244,7 @@
 90/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/@parcel/resolver-default/lib1789585463291415866 1
 104/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/caniuse-lite/data/features/css-any-link.js1789585461751333313 0
 95/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/@parcel/workers/lib/WorkerFarm.js1789585462691321470 0
-66/home/Ian/Documents/My apps/LK-Salon-Agenda-main/src/js/helpers.js1787089984000000000 0
+66/home/Ian/Documents/My apps/LK-Salon-Agenda-main/src/js/helpers.js1789612830670695917 0
 102/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/caniuse-lite/data/features/pdf-viewer.js1789585461940202990 0
 106/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/@parcel/watcher/src/macos/FSEventsBackend.hh1789585462183092796 0
 90/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/semver/ranges/min-version.js1789585462007491516 0
@@ -2480,6 +2482,7 @@
 87/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/underscore/cjs/isError.js1789585463836524541 0
 90/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/@parcel/workers/src/types.js1789585462690320585 0
 83/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/@parcel/feature-flags1789585463815139250 1
+90/home/Ian/Documents/My apps/LK-Salon-Agenda-main/dist/LK-Salon-Agenda-main.cf433515.js.map1789613436262461995 0
 82/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/@parcel/profiler/src1789585462684148834 1
 95/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/caniuse-lite/data/features/av1.js1789585461736494067 0
 92/home/Ian/Documents/My apps/LK-Salon-Agenda-main/node_modules/@parcel/core/lib/Validation.js1789585464000216827 0
