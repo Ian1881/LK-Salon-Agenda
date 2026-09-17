@@ -3,6 +3,7 @@ import FormView from "./views/formView.js";
 import CalendarView from "./views/calendarView.js";
 import ModalView from "./views/modalView.js";
 import AppointmentViews from "./views/appointmentViews.js";
+import { isSameMonthAndYear } from "./helpers.js";
 
 const controlAppointments = function (data) {
   const appData = model.createAppointment(data);
@@ -39,8 +40,11 @@ const removeAppointment = function (id) {
 };
 
 const controlOpenModal = function () {
-  const doneAppointments = model.state.appointments.filter((el) => el.done);
-  ModalView.generateRevenueMarkup(doneAppointments);
+  const currentMonthDone = model.state.appointments.filter((el) => {
+    return el.done && isSameMonthAndYear(el.date, model.state.anchorMonday);
+  });
+
+  ModalView.generateRevenueMarkup(currentMonthDone);
 };
 
 const controlDoneAppointment = function (id, bool) {

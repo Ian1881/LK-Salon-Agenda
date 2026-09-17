@@ -724,6 +724,7 @@ var _modalViewJs = require("./views/modalView.js");
 var _modalViewJsDefault = parcelHelpers.interopDefault(_modalViewJs);
 var _appointmentViewsJs = require("./views/appointmentViews.js");
 var _appointmentViewsJsDefault = parcelHelpers.interopDefault(_appointmentViewsJs);
+var _helpersJs = require("./helpers.js");
 const controlAppointments = function(data) {
     const appData = _modelJs.createAppointment(data);
     (0, _calendarViewJsDefault.default).renderWeekCalendar(appData, _modelJs.state.anchorMonday);
@@ -747,8 +748,10 @@ const removeAppointment = function(id) {
     checkUI();
 };
 const controlOpenModal = function() {
-    const doneAppointments = _modelJs.state.appointments.filter((el)=>el.done);
-    (0, _modalViewJsDefault.default).generateRevenueMarkup(doneAppointments);
+    const currentMonthDone = _modelJs.state.appointments.filter((el)=>{
+        return el.done && (0, _helpersJs.isSameMonthAndYear)(el.date, _modelJs.state.anchorMonday);
+    });
+    (0, _modalViewJsDefault.default).generateRevenueMarkup(currentMonthDone);
 };
 const controlDoneAppointment = function(id, bool) {
     _modelJs.markDoneAppointment(id, bool);
@@ -780,7 +783,7 @@ if (module.hot) module.hot.accept();
  // AppointmentViews.resetUI();
  // CalendarView.renderWeekCalendar([], model.state.anchorMonday);
 
-},{"./model.js":"3QBkH","./views/formView.js":"8l9gb","./views/calendarView.js":"dU6v8","./views/appointmentViews.js":"bHusO","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","./views/modalView.js":"9vZck"}],"3QBkH":[function(require,module,exports,__globalThis) {
+},{"./model.js":"3QBkH","./views/formView.js":"8l9gb","./views/calendarView.js":"dU6v8","./views/appointmentViews.js":"bHusO","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","./views/modalView.js":"9vZck","./helpers.js":"7nL9P"}],"3QBkH":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "state", ()=>state);
@@ -917,6 +920,7 @@ var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "getMonday", ()=>getMonday);
 parcelHelpers.export(exports, "getWeekDays", ()=>getWeekDays);
+parcelHelpers.export(exports, "isSameMonthAndYear", ()=>isSameMonthAndYear);
 const getMonday = function() {
     const currentAnchorDate = new Date();
     const day = currentAnchorDate.getDay();
@@ -931,6 +935,12 @@ const getWeekDays = function(anchorMonday) {
         days.push(nextDay);
     }
     return days;
+};
+const isSameMonthAndYear = function(appDateStr, referenceDate) {
+    if (!appDateStr) return false;
+    const [year, month] = appDateStr.split("-").map(Number);
+    const ref = new Date(referenceDate);
+    return month - 1 === ref.getMonth() && year === ref.getFullYear();
 };
 
 },{"@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"8l9gb":[function(require,module,exports,__globalThis) {

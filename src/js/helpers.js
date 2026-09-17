@@ -14,3 +14,12 @@ export const getWeekDays = function (anchorMonday) {
   }
   return days;
 };
+
+export const isSameMonthAndYear = function (appDateStr, referenceDate) {
+  if (!appDateStr) return false;
+
+  const [year, month] = appDateStr.split("-").map(Number);
+  const ref = new Date(referenceDate);
+
+  return month - 1 === ref.getMonth() && year === ref.getFullYear();
+};
